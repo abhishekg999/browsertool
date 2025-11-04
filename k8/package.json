@@ -5,7 +5,7 @@
     "install": "./install_k8.sh",
     "pods": "kubectl get pods -A",
     "monitor": "watch -n 1 'kubectl get pods,deployments,services -A'",
-    "dashboard:setup": "kubectl apply -f dashboard-admin.yaml",
+    "dashboard:setup": "kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml && kubectl apply -f dashboard-admin.yaml",
     "dashboard:token": "kubectl -n kubernetes-dashboard create token admin-user",
     "dashboard": "kubectl -n kubernetes-dashboard port-forward svc/kubernetes-dashboard 8443:443"
   }

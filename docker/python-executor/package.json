@@ -1,9 +1,9 @@
 {
-  "name": "python-executor",
+  "name": "executor",
   "private": true,
   "scripts": {
-    "build": "docker build -t python-executor:latest .",
-    "load": "kind load docker-image python-executor:latest --name browsertool",
+    "build": "docker build -t executor:latest .",
+    "load": "kind load docker-image executor:latest --name browsertool",
     "deploy": "bun run build && bun run load"
   }
 }

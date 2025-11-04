@@ -19,3 +19,7 @@ export async function retry<T>(
 export async function sleep(ms: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+export function escapeShell(str: string): string {
+  return str.replace(/'/g, "'\\''");
+}

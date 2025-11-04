@@ -1,26 +1,20 @@
 import { InterpreterClient } from "./client";
 
-console.time("Total");
-
-console.time("Create");
 const client = await InterpreterClient.create();
-console.timeEnd("Create");
 
-export const test = async (client: InterpreterClient, id: string) => {
-  console.time(`Execute ${id}`);
-  const result = await client.py.exec(`print("Hello, world! ${id}")`);
-  console.timeEnd(`Execute ${id}`);
-  console.log(`Result ${id}:`, result);
-};
+console.log(await client.sh.exec(`pip install openai --user`));
 
-const results = await Promise.all(
-  Array.from({ length: 10 }, (_, i) => test(client, i.toString()))
+const result = await client.py.exec(
+  `
+import openai
+client = openai.OpenAI()
+response = client.chat.completions.create(
+  model="gpt-4o-mini",
+  messages=[{"role": "user", "content": "Hello, world!"}]
+)
+print(response.choices[0].message.content)
+`.trim()
 );
-console.log(results);
 
-console.time("Cleanup");
+console.log(result);
 await client.cleanup();
-console.timeEnd("Cleanup");
-
-console.log();
-console.timeEnd("Total");
