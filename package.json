@@ -1,0 +1,22 @@
+{
+  "name": "browsertool",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "server:start": "cd server && bun run start",
+    "server:monitor": "cd server && bun run monitor",
+    "docker:build": "cd docker/python-executor && bun run build",
+    "docker:load": "cd docker/python-executor && bun run load",
+    "docker:deploy": "bun run docker:build && bun run docker:load",
+    "k8:pods": "cd k8 && bun run pods",
+    "k8:install": "cd k8 && bun run install",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\""
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "prettier": "^3.6.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
