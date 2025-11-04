@@ -9,7 +9,11 @@
     "docker:load": "cd docker/python-executor && bun run load",
     "docker:deploy": "bun run docker:build && bun run docker:load",
     "k8:pods": "cd k8 && bun run pods",
+    "k8:monitor": "cd k8 && bun run monitor",
     "k8:install": "cd k8 && bun run install",
+    "k8:dashboard:setup": "cd k8 && bun run dashboard:setup",
+    "k8:dashboard:token": "cd k8 && bun run dashboard:token",
+    "k8:dashboard": "cd k8 && bun run dashboard",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
   "devDependencies": {

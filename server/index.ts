@@ -6,22 +6,17 @@ console.time("Create");
 const client = await InterpreterClient.create();
 console.timeEnd("Create");
 
-console.time("Execute 1");
-const result1 = await client.py.exec(
-  "import os; print(list(os.environ.keys()))",
+export const test = async (client: InterpreterClient, id: string) => {
+  console.time(`Execute ${id}`);
+  const result = await client.py.exec(`print("Hello, world! ${id}")`);
+  console.timeEnd(`Execute ${id}`);
+  console.log(`Result ${id}:`, result);
+};
+
+const results = await Promise.all(
+  Array.from({ length: 10 }, (_, i) => test(client, i.toString()))
 );
-console.timeEnd("Execute 1");
-console.log("Result 1:", result1);
-
-console.time("Execute 2");
-const result2 = await client.py.exec("import math; print(f'Pi = {math.pi}')");
-console.timeEnd("Execute 2");
-console.log("Result 2:", result2);
-
-console.time("Execute 3");
-const result3 = await client.py.exec("jasdfkjaskdkfahk");
-console.timeEnd("Execute 3");
-console.log("Result 3:", result3);
+console.log(results);
 
 console.time("Cleanup");
 await client.cleanup();
