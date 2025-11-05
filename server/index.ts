@@ -13,7 +13,7 @@ response = client.chat.completions.create(
   messages=[{"role": "user", "content": "Hello, world!"}]
 )
 print(response.choices[0].message.content)
-`.trim()
+`.trim(),
 );
 
 console.log(result);

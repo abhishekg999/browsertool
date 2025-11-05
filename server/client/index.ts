@@ -1,7 +1,7 @@
 import * as k8s from "@kubernetes/client-node";
 import { PodsController } from "../pods.controller.js";
-import { JavaScriptInterpreterController } from "./javascript-interpreter.controller.js";
-import { PythonInterpreterController } from "./python-interpreter.controller.js";
+import { JavaScriptInterpreterController } from "./javascript.controller.js";
+import { PythonInterpreterController } from "./python.controller.js";
 import { ShellController } from "./shell.controller.js";
 
 export class InterpreterClient {

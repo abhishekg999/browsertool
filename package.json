@@ -1,5 +1,5 @@
 {
-  "name": "browsertool",
+  "name": "interpreter",
   "type": "module",
   "private": true,
   "scripts": {

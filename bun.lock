@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "workspaces": {
     "": {
-      "name": "browsertool",
+      "name": "interpreter",
       "devDependencies": {
         "@types/bun": "latest",
         "prettier": "^3.6.2",

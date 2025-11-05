@@ -1,4 +1,4 @@
-# browsertool
+# interpreter
 
 To install dependencies:
 

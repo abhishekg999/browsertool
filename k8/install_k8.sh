@@ -13,8 +13,8 @@ fi
 
 go install sigs.k8s.io/kind@v0.30.0
 
-kind delete cluster --name browsertool || true
+kind delete cluster --name interpreter || true
 
-kind create cluster --name browsertool
+kind create cluster --name interpreter
 
 echo "Cluster created"
